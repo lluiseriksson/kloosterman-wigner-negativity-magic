@@ -220,7 +220,7 @@ where $N_{\mathrm{all}} := \#\{(u_1,u_2,u_3,u_4)\in(\bbF_p^\times)^4 : u_1+u_2=u
 Therefore $\sum_{a\in\bbF_p^\times}K_p(a,1)^4 = p\bigl(p(3p-6)-(p^2-3p+3)\bigr) - 1 = 2p^3-3p^2-3p-1$, proving \eqref{eq:salie_4th}. Since $\sum_{c\neq 0}K_p(c,gc)^4\ge 0$ and $K_p(c)=K_p(-c,-c)=K_p(c,c)$ (via $u\mapsto -u$), $\sum_{c\neq 0}K_p(c)^4 \le 4p^3-6p^2-6p-2$. Applying H\"older's inequality $(\sum x_c^2)^3 \le (\sum |x_c|)^2(\sum x_c^4)$ with $\sum_{c\neq 0}K_p(c)^2 = p^2-2p-1$ (Theorem~\ref{thm:kloosterman_wigner}(b)) proves \eqref{eq:holder_floor}.
 
 \medskip
-\noindent\textbf{(b)} For $c\in\bbF_p^\times$ and $\chi\neq\chi_0$, the sum $S_\chi(c)$ is the trace of Frobenius on the rank-$1$ lisse $\ell$-adic sheaf $\mathcal{F} = \mathcal{L}_\chi\bigl(\frac{1+t}{1-t}\bigr)\otimes\mathcal{L}_\psi(-2ct)$ over $U = \mathbb{P}^1\setminus\{1,-1,\infty\}$, which is tamely ramified at $t=\pm 1$ ($\operatorname{Swan}_{\pm 1}(\mathcal{F})=0$) and wildly ramified at $\infty$ with $\operatorname{Swan}_\infty(\mathcal{F}) = 1$ (simple pole of $-2ct$). By Grothendieck--Ogg--Shafarevich, $-\chi_c(U_{\overline{\bbF}_p},\mathcal{F}) = -(2-3)\cdot 1 + 1 = 2$, so $\dim H_c^1(U_{\overline{\bbF}_p},\mathcal{F}) = 2$ (while $H_c^0 = H_c^2 = 0$), and Weil's Riemann hypothesis for curves \cite{Weil1948} (see also \cite{Katz1988}) yields $|S_\chi(c)|\le 2\sqrt{p}$. Hence $\sum_{c\neq 0}|S_\chi(c)| \ge (\sum_{c\neq 0} S_\chi(c)^2)/(2\sqrt{p}) = (p^2-2p-1)/(2\sqrt{p})$, proving \eqref{eq:weil_floor}.
+\noindent\textbf{(b)} For $c\in\bbF_p^\times$ and $\chi\neq\chi_0$, the sum $S_\chi(c)$ is the sum of local Frobenius traces over $U(\bbF_p)$ (equal by the Grothendieck--Lefschetz trace formula to $-\Tr(\mathrm{Frob}_p\mid H_c^1(U_{\overline{\bbF}_p},\mathcal{F}))$, since $H_c^0 = H_c^2 = 0$) for the rank-$1$ lisse $\ell$-adic sheaf $\mathcal{F} = \mathcal{L}_\chi\bigl(\frac{1+t}{1-t}\bigr)\otimes\mathcal{L}_\psi(-2ct)$ on $U = \mathbb{P}^1\setminus\{1,-1,\infty\}$, which is tamely ramified at $t=\pm 1$ ($\operatorname{Swan}_{\pm 1}(\mathcal{F})=0$) and wildly ramified at $\infty$ with $\operatorname{Swan}_\infty(\mathcal{F}) = 1$ (simple pole of $-2ct$). By Grothendieck--Ogg--Shafarevich, $-\chi_c(U_{\overline{\bbF}_p},\mathcal{F}) = -(2-3)\cdot 1 + 1 = 2$, so $\dim H_c^1(U_{\overline{\bbF}_p},\mathcal{F}) = 2$, and Weil's Riemann hypothesis for curves / Deligne's theorem \cite{Weil1948,Katz1988} yields $|S_\chi(c)|\le 2\sqrt{p}$. Hence $\sum_{c\neq 0}|S_\chi(c)| \ge (\sum_{c\neq 0} S_\chi(c)^2)/(2\sqrt{p}) = (p^2-2p-1)/(2\sqrt{p})$, proving \eqref{eq:weil_floor}.
 
 \medskip
 \noindent\textbf{(c)} Write $K_p(c) = 2\sqrt{p}\cos\theta_p(c)$ with $\theta_p(c)\in[0,\pi]$. By Katz's Sato--Tate equidistribution theorem \cite[Chapter~13]{Katz1988}, the Kloosterman sheaf $\mathcal{K}\ell_2$ on $\mathbb{G}_m$ has geometric monodromy group $G_{\mathrm{geom}} = SL_2$. Because $SL_2(\bbC)$ is connected and has no proper finite-index subgroup, the pullback $[2]^*\mathcal{K}\ell_2$ along the squaring cover $c\mapsto c^2$ retains $G_{\mathrm{geom}} = SL_2$. Therefore the Frobenius angles $\{\theta_p(c) : c\in\bbF_p^\times\}$ equidistribute as $p\to\infty$ with respect to the Sato--Tate measure $\frac{2}{\pi}\sin^2\theta\,d\theta$ on $[0,\pi]$. Integrating the continuous function $2|\cos\theta|$ gives
@@ -324,7 +324,7 @@ Let $d\ge 3$ be odd.
 \label{eq:k_wigner_cs}
 \sum_{u\in S}\bigl(-W_\rho(u)\bigr) \;\le\; \Lambda_k(d) \;\le\; B_k(d) \;:=\; \min\biggl(\frac{k}{d},\;\; \frac{-k + \sqrt{k(d-1)(d^2 - k)}}{d^2}\biggr) \;\le\; \frac{\sqrt{d}-1}{2}.
 \end{equation}
-In particular, $B_k(d)$ vanishes identically at $k = d^2 - d$ and is strictly negative for $k > d^2-d$; hence every state $\rho\in\calD(\bbC^d)$ has at most $d^2-d-1$ strictly negative Wigner entries, and equality holds in \eqref{eq:k_wigner_cs} at $(d,k)=(3,1)$ (attained by $|\chi_3\rangle$). For the non-decreasing truncated negativity $\sn_k(\rho)$, taking $\max_{1\le j\le k}\max(0, B_j(d))$ yields the exact monotone envelope $\sn_k(\rho) \le B_k(d)$ for $1\le k \le \frac{d^2}{2}(1-d^{-1/2})$ and $\sn_k(\rho) \le \frac{\sqrt{d}-1}{2}$ for $k > \frac{d^2}{2}(1-d^{-1/2})$.
+In particular, $B_k(d)$ vanishes identically at $k = d^2 - d$ and is strictly negative for $k > d^2-d$; hence every state $\rho\in\calD(\bbC^d)$ has at most $d^2-d-1$ strictly negative Wigner entries, and equality holds in \eqref{eq:k_wigner_cs} at $(d,k)=(3,1)$ (attained by $|\chi_3\rangle$). For the non-decreasing truncated negativity $\sn_k(\rho)$, taking $\max_{1\le j\le k}\max(0, B_j(d))$ yields the monotone upper envelope $\sn_k(\rho) \le B_k(d)$ for $1\le k \le \frac{d^2}{2}(1-d^{-1/2})$ and $\sn_k(\rho) \le \frac{\sqrt{d}-1}{2}$ for $k > \frac{d^2}{2}(1-d^{-1/2})$.
 \item \emph{(Complete exact qutrit spectrum $d=3$.)} Exhaustive zero-float certification over all $2^9 = 512$ subsets of $\bbF_3^2$ yields the exact subset-negativity ceilings $\Lambda_k(3)$ for $1\le k\le 6$, together with $\Lambda_k(3) < 0$ for $k=7,8,9$:
 \begin{align*}
 \Lambda_1(3) &= \frac{1}{3}, &
@@ -485,13 +485,11 @@ Both $|0\rangle$ and $|+\rangle$ lie in the $(+1)$-eigenspace of the parity invo
 \section{Optimal Depolarizing Robustness of Kloosterman Magic States}
 \label{sec:depolarizing}
 
-For any state $\rho\in\calD(\bbC^d)$ ($d$ odd), consider the depolarizing channel $\mathcal{E}_\varepsilon(\rho) := (1-\varepsilon)\rho + \varepsilon\frac{I_d}{d}$ ($\varepsilon\in[0,1]$). Its Wigner function is $W_{\mathcal{E}_\varepsilon(\rho)}(u) = (1-\varepsilon)W_\rho(u) + \frac{\varepsilon}{d^2}$, so $\mathcal{E}_\varepsilon(\rho)$ retains Wigner negativity if and only if
+For any state $\rho\in\calD(\bbC^d)$ ($d$ odd), consider the depolarizing channel $\mathcal{E}_\varepsilon(\rho) := (1-\varepsilon)\rho + \varepsilon\frac{I_d}{d}$ ($\varepsilon\in[0,1]$). Its Wigner function is $W_{\mathcal{E}_\varepsilon(\rho)}(u) = (1-\varepsilon)W_\rho(u) + \frac{\varepsilon}{d^2}$. Writing $W_{\min}(\rho) := \min_{u\in\bbZ_d^2} W_\rho(u)$, any Wigner-negative state ($W_{\min}(\rho) < 0$) retains Wigner negativity under $\mathcal{E}_\varepsilon$ if and only if
 \[
-\varepsilon \;<\; \varepsilon_*(\rho) \;:=\; \frac{-d^2 W_{\min}(\rho)}{1 - d^2 W_{\min}(\rho)},
-\qquad
-W_{\min}(\rho) := \min_{u\in\bbZ_d^2} W_\rho(u).
+\varepsilon \;<\; \varepsilon_*(\rho) \;:=\; \frac{-d^2 W_{\min}(\rho)}{1 - d^2 W_{\min}(\rho)}
 \]
-Since $W_\rho(u)\ge -\frac{1}{d}$ for every state $\rho\in\calD(\bbC^d)$, every single-qudit state obeys the universal robustness ceiling $\varepsilon_*(\rho) \le \frac{d}{d+1}$.
+(setting $\varepsilon_*(\rho) := 0$ when $W_{\min}(\rho)\ge 0$). Since $W_\rho(u)\ge -\frac{1}{d}$ for every state $\rho\in\calD(\bbC^d)$, every single-qudit state obeys the universal robustness ceiling $\varepsilon_*(\rho) \le \frac{d}{d+1}$.
 
 \begin{theorem}[Simultaneous optimal depolarizing robustness and $\Theta(\sqrt{p})$ mana]
 \label{thm:depolarizing}

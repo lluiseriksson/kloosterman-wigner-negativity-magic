@@ -57,7 +57,7 @@ def build_gross_ops_cyclotomic(p: int, w: sp.Symbol) -> dict[tuple[int, int], sp
     ops: dict[tuple[int, int], sp.Matrix] = {}
     # Exact matrix entry formula:
     #   (A_{q,b})_{x, y} = delta_{x + y = 2q (mod p)} * w^{b * (x - y)}
-    # Check: D_{q,b} A_0 D_{q,b}^dagger |y> = w^{-inv2*qb} X^q Z^b A_0 Z^{-b} X^{-q} w^{inv2*qb} |y>
+    # Check: D_{q,b} A_0 D_{q,b}^dagger |y> = w^{+inv2*qb} X^q Z^b A_0 Z^{-b} X^{-q} w^{-inv2*qb} |y>
     #      = X^q Z^b A_0 w^{-b(y-q)} |y-q> = w^{-b(y-q)} X^q Z^b |q-y>
     #      = w^{-b(y-q) + b(q-y)} |2q - y> = w^{2b(q - y)} |2q - y> = w^{b(x - y)} |x> where x = 2q - y!
     for q in range(p):
@@ -323,8 +323,9 @@ def verify_theorem_4_two_axes_and_sidon() -> None:
                     assert mat_red(mat_dag(disp[(q, b)]) - disp[((-q) % d, (-b) % d)]) == sp.zeros(d, d)
                     assert mat_red(disp[(q, b)] * ops[(0, 0)] * mat_dag(disp[(q, b)]) - ops[(q, b)]) == sp.zeros(d, d)
             par_pts = [(x, (x * x) % d) for x in range(d)]
-            for u in par_pts:
-                for v in par_pts:
+            check_pts = [(q, b) for q in range(d) for b in range(d)] if d == 3 else par_pts
+            for u in check_pts:
+                for v in check_pts:
                     symp = (u[0] * v[1] - u[1] * v[0]) % d
                     auav = mat_red(ops[u] * ops[v])
                     rhs_a = mat_red((w ** ((2 * symp) % d)) * disp[((2 * (u[0] - v[0])) % d, (2 * (u[1] - v[1])) % d)])
