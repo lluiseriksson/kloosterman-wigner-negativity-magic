@@ -136,9 +136,10 @@ theorem k_wigner_universal_ceiling_square (d s k : Int) (hd : d = s * s) :
   have hfac : (s + 1) * (d * d * (s - 1)) = d * d * (s * s - 1) := by grind
   have hstep := hdiff (d * d * (s - 1))
   rw [← hd] at hstep hfac
-  have hcomb : 4 * k * k * (1 - d) + 4 * k * ((s + 1) * (d * d * (s - 1)))
+  have hcomb : 4 * k * k * (1 - d) + 4 * k * (s + 1) * (d * d * (s - 1))
       = 4 * k * (d - 1) * (d * d - k) := by
-    rw [hfac]; grind
+    rw [Int.mul_assoc (4 * k) (s + 1) (d * d * (s - 1)), hfac]
+    grind
   omega
 
 /-- Exact qutrit (d = 3, k = 1) saturation of the Cauchy-Schwarz bound:
