@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy pytest numpy
+
+      - name: Run AST-audited zero-float SymPy verifier & pytest
+        run: |
+          python scripts/verify_kloosterman_wigner.py
+          pytest -v
+          python scripts/exploratory_kloosterman_probes.py
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build and audit standalone Lean 4.36.0 proofs
+        run: |
+          lean --version
+          lean -DwarningAsError=true -o lean/KloostermanWignerMagic.olean lean/KloostermanWignerMagic.lean
+          LEAN_PATH=lean lean -DwarningAsError=true lean/AuditAxioms.lean
+          rm -f lean/KloostermanWignerMagic.olean
