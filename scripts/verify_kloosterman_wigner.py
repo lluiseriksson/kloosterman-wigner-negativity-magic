@@ -241,6 +241,7 @@ def verify_theorem_3_qutrit_exhaustive_and_cs() -> None:
         6: Fraction(0, 1),
     }
 
+    checked_subsets = 1  # k = 0 (empty subset: H = 0, lambda_max = 0)
     for k_val in range(1, 7):
         w_c2, w_c1, w_c0 = target_polys[k_val]
         tau = sep_tau[k_val]
@@ -257,6 +258,7 @@ def verify_theorem_3_qutrit_exhaustive_and_cs() -> None:
 
         found_winner = False
         for subset in combinations(pts3, k_val):
+            checked_subsets += 1
             H = sp.zeros(3, 3)
             for pt in subset:
                 H -= ops3[pt]
@@ -269,12 +271,77 @@ def verify_theorem_3_qutrit_exhaustive_and_cs() -> None:
                 )
         assert found_winner, f"Exact winner charpoly not achieved at k={k_val}"
 
+    # Certify all remaining subsets (k = 7, 8, 9) have strictly negative largest eigenvalue (Lambda_k(3) < 0):
+    # All real roots < 0 iff P(0) > 0, P'(0) > 0, P''(0) > 0 (i.e., c0 > 0, c1 > 0, c2 > 0).
+    for k_val in range(7, 10):
+        for subset in combinations(pts3, k_val):
+            checked_subsets += 1
+            H = sp.zeros(3, 3)
+            for pt in subset:
+                H -= ops3[pt]
+            c2, c1, c0 = exact_hermitian_3x3_charpoly(H)
+            assert c0 > 0 and c1 > 0 and c2 > 0, (
+                f"Subset {subset} at k={k_val} did not have strictly negative spectrum: {(c2, c1, c0)}"
+            )
+    assert checked_subsets == 512, f"Expected all 512 subsets, checked {checked_subsets}"
+
 
 def verify_theorem_4_two_axes_and_sidon() -> None:
-    """Verify exact two-axes complement spectrum (d=3,5,7) and exact Sidon-set Tr(H_S^4) identity (p=3,5,7)."""
+    """Verify D_{q,b}/A_u A_v/H_S^2 algebra, two-axes complement spectrum (d=3,5,7), and Sidon Tr(H_S^4) (p=3,5,7)."""
     for d in (3, 5, 7):
         w = sp.Symbol(f"w{d}")
         ops = build_gross_ops_cyclotomic(d, w)
+
+        # 0. Exact Weyl-Heisenberg displacement algebra for d = 3, 5:
+        #    D_{q,b} = w^(+2^(-1)*q*b) X^q Z^b = w^(-2^(-1)*q*b) Z^b X^q,
+        #    D_{q,b}^dagger = D_{-q,-b}, D_{q,b} A_{0,0} D_{q,b}^dagger = A_{q,b},
+        #    A_u A_v = w^(2[u,v]) D_{2(u-v)}, D_w D_{w'} = w^(-2^(-1)[w,w']) D_{w+w'},
+        #    and H_S^2 = |S| I_d + sum_{u != v in S} w^(2[u,v]) D_{2(u-v)} on S_par.
+        if d in (3, 5):
+            inv2 = (d + 1) // 2
+            X = sp.zeros(d, d)
+            Z = sp.zeros(d, d)
+            for x in range(d):
+                X[(x + 1) % d, x] = 1
+                Z[x, x] = w**x
+
+            def mat_red(M: sp.Matrix) -> sp.Matrix:
+                return M.applyfunc(lambda e: cyclotomic_reduce(e, w, d))
+
+            def mat_dag(M: sp.Matrix) -> sp.Matrix:
+                return M.T.applyfunc(lambda e: cyclotomic_reduce(e.subs(w, w ** (d - 1)), w, d))
+
+            disp: dict[tuple[int, int], sp.Matrix] = {}
+            for q in range(d):
+                for b in range(d):
+                    m_xz = mat_red((w ** ((inv2 * q * b) % d)) * (X**q) * (Z**b))
+                    m_zx = mat_red((w ** ((-inv2 * q * b) % d)) * (Z**b) * (X**q))
+                    assert mat_red(m_xz - m_zx) == sp.zeros(d, d)
+                    disp[(q, b)] = m_xz
+            for q in range(d):
+                for b in range(d):
+                    assert mat_red(mat_dag(disp[(q, b)]) - disp[((-q) % d, (-b) % d)]) == sp.zeros(d, d)
+                    assert mat_red(disp[(q, b)] * ops[(0, 0)] * mat_dag(disp[(q, b)]) - ops[(q, b)]) == sp.zeros(d, d)
+            par_pts = [(x, (x * x) % d) for x in range(d)]
+            for u in par_pts:
+                for v in par_pts:
+                    symp = (u[0] * v[1] - u[1] * v[0]) % d
+                    auav = mat_red(ops[u] * ops[v])
+                    rhs_a = mat_red((w ** ((2 * symp) % d)) * disp[((2 * (u[0] - v[0])) % d, (2 * (u[1] - v[1])) % d)])
+                    assert mat_red(auav - rhs_a) == sp.zeros(d, d)
+                    dudv = mat_red(disp[u] * disp[v])
+                    rhs_d = mat_red((w ** ((-inv2 * symp) % d)) * disp[((u[0] + v[0]) % d, (u[1] + v[1]) % d)])
+                    assert mat_red(dudv - rhs_d) == sp.zeros(d, d)
+            H_par_chk = sp.zeros(d, d)
+            for u in par_pts:
+                H_par_chk -= ops[u]
+            H_par_sq_formula = len(par_pts) * sp.eye(d)
+            for u in par_pts:
+                for v in par_pts:
+                    if u != v:
+                        symp = (u[0] * v[1] - u[1] * v[0]) % d
+                        H_par_sq_formula += (w ** ((2 * symp) % d)) * disp[((2 * (u[0] - v[0])) % d, (2 * (u[1] - v[1])) % d)]
+            assert mat_red(H_par_chk * H_par_chk - H_par_sq_formula) == sp.zeros(d, d)
 
         # 1. Exact inclusion-exclusion & spectrum for two-axes complement H_axes = -(1/d)*sum_{q!=0, b!=0} A_{q,b}
         H_sum = sp.zeros(d, d)

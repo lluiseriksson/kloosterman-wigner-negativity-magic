@@ -123,6 +123,24 @@ theorem k_wigner_cs_square_completion (d k s : Int) :
     = (d * d * s + k) * (d * d * s + k) - k * (d - 1) * (d * d - k) := by
   grind
 
+/-- Exact algebraic square identity establishing (-k + sqrt(k*(d-1)*(d^2-k)))/d^2 <= (sqrt(d)-1)/2
+    with s = sqrt(d) (d = s^2), cleared by 4:
+    (2*k + d^2*(s - 1))^2 - 4*k*(d - 1)*(d^2 - k) = (2*s*k - d^2*(s - 1))^2 >= 0. -/
+theorem k_wigner_universal_ceiling_square (d s k : Int) (hd : d = s * s) :
+    (2 * k + d * d * (s - 1)) * (2 * k + d * d * (s - 1)) - 4 * k * (d - 1) * (d * d - k)
+    = (2 * s * k - d * d * (s - 1)) * (2 * s * k - d * d * (s - 1)) := by
+  have hdiff : ∀ (c : Int),
+      (2 * k + c) * (2 * k + c) - (2 * s * k - c) * (2 * s * k - c)
+      = 4 * k * k * (1 - s * s) + 4 * k * (s + 1) * c := by
+    intro c; grind
+  have hfac : (s + 1) * (d * d * (s - 1)) = d * d * (s * s - 1) := by grind
+  have hstep := hdiff (d * d * (s - 1))
+  rw [← hd] at hstep hfac
+  have hcomb : 4 * k * k * (1 - d) + 4 * k * ((s + 1) * (d * d * (s - 1)))
+      = 4 * k * (d - 1) * (d * d - k) := by
+    rw [hfac]; grind
+  omega
+
 /-- Exact qutrit (d = 3, k = 1) saturation of the Cauchy-Schwarz bound:
     (-1 + sqrt(1 * 2 * 8)) / 9 = (-1 + 4) / 9 = 1 / 3. -/
 theorem qutrit_k1_cs_saturation :

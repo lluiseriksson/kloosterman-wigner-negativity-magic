@@ -6,7 +6,7 @@
   Run with:
     lean -DwarningAsError=true -o lean/KloostermanWignerMagic.olean lean/KloostermanWignerMagic.lean
     LEAN_PATH=lean lean -DwarningAsError=true lean/AuditAxioms.lean
-  Audits all 20 theorem declarations for 0 sorryAx, 0 Lean.ofReduceBool,
+  Audits all 21 theorem declarations for 0 sorryAx, 0 Lean.ofReduceBool,
   and 0 Lean.trustCompiler.
 -/
 
@@ -22,6 +22,7 @@ import KloostermanWignerMagic
 #print axioms KloostermanWignerMagic.holder_vs_weil_denom_diff
 #print axioms KloostermanWignerMagic.k_wigner_cs_discriminant
 #print axioms KloostermanWignerMagic.k_wigner_cs_square_completion
+#print axioms KloostermanWignerMagic.k_wigner_universal_ceiling_square
 #print axioms KloostermanWignerMagic.qutrit_k1_cs_saturation
 #print axioms KloostermanWignerMagic.qutrit_k3_cubic_shift
 #print axioms KloostermanWignerMagic.qutrit_k5_cubic_factor
